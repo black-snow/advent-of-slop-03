@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Advent of AI Slop entry</title>
-    <meta name="description" content="Made for Advent of AI Slop, December 2026." />
+    <title>Berlin Snow Globe — Advent of AI Slop</title>
+    <meta name="description" content="A miniature Berlin you can shake: Fernsehturm, Funkturm, Brandenburger Tor and Berghain under glass. Shake it and party people, confetti and club lights take over." />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="My Advent of AI Slop entry" />
-    <meta property="og:description" content="Made for Advent of AI Slop, December 2026." />
+    <meta property="og:title" content="Berlin Snow Globe" />
+    <meta property="og:description" content="A shakeable snow globe of Berlin. Instead of snow: party people, confetti and club lights. Made for Advent of AI Slop, December 2026." />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -16,7 +16,19 @@
   </head>
   <body>
     <!-- day: the day of December this was made for, 1 to 24. name: the title of that day. -->
-    <advent-badge day="1" name="Living fishtank"></advent-badge>
-    <main id="app"></main>
+    <advent-badge day="3" name="Snow globe"></advent-badge>
+    <canvas id="stage" aria-label="Interactive snow globe of Berlin. Drag inside the globe or use the shake button to make the party fly."></canvas>
+    <div id="hud">
+      <div class="title">
+        <h1>Berlin Snow Globe</h1>
+        <p>Drag inside the globe to shake it — the party flies.</p>
+        <p class="sub">Fernsehturm · Funkturm · Brandenburger Tor · Berghain — on a phone, shake the device.</p>
+      </div>
+      <div class="controls">
+        <button id="shake" type="button">Shake it!</button>
+        <button id="sound" class="icon" type="button" aria-label="Mute sound">🔊</button>
+      </div>
+    </div>
+    <main id="app" hidden></main>
   </body>
 </html>

@@ -1,29 +1,20 @@
-# My Advent of AI Slop entry
+# Berlin Snow Globe
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+A snow globe of Berlin that you shake. Inside: a miniature night-time Berlin — Fernsehturm, Funkturm,
+Brandenburger Tor and Berghain (queue included) — and instead of snow, a crowd of party people, confetti and
+glitter. Shake it (drag inside the globe, press **Shake it!**, or shake your phone) and they fly while club
+lights and beams wash the background; afterwards everything settles back onto the skyline.
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+## Sources
 
-## Publishing
+None. Everything is drawn procedurally on a `<canvas>`; no external images, data or sounds. The shaker sound
+is synthesised with the Web Audio API.
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+## How it was made
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
-
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
-
-## More
-
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
-
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
+Built on 4 December 2026 in one session with the omp coding agent, running the model
+`unsloth/unsloth/Qwen4-35B-A3B-GGUF`. Token usage was not recorded for this session. Vite + TypeScript,
+no runtime dependencies.
 
 ```sh
 pnpm install

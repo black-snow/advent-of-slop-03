@@ -192,6 +192,10 @@ function berghain(ctx: CanvasRenderingContext2D, geo: Geo, time: number, energy:
   const base = geo.groundY;
   const h = 58;
   const top = base - h;
+  // Bass bounce: a low bob at rest, a real bounce when shaken.
+  const bounce = Math.abs(Math.sin(time * (2.4 + energy * 9))) * (1.5 + energy * 5);
+  ctx.save();
+  ctx.translate(0, -bounce);
   // Dark industrial block (a former power plant).
   ctx.fillStyle = '#17142a';
   ctx.fillRect(x, top, w, h);
@@ -211,6 +215,7 @@ function berghain(ctx: CanvasRenderingContext2D, geo: Geo, time: number, energy:
   ctx.textAlign = 'center';
   ctx.fillText('BERGHAIN', x + w / 2, top + 26);
   ctx.restore();
+  ctx.restore();
   // The famous queue: a line of tiny people along the front.
   ctx.fillStyle = '#0d0b1c';
   for (let i = 0; i < 9; i++) {
@@ -220,6 +225,37 @@ function berghain(ctx: CanvasRenderingContext2D, geo: Geo, time: number, energy:
     ctx.fill();
     ctx.fillRect(px - 1.4, base - 3, 2.8, 3);
   }
+}
+
+// Laser show from Berghain's roof while the globe is shaken; settles when energy fades.
+function laserShow(ctx: CanvasRenderingContext2D, geo: Geo, time: number, energy: number): void {
+  if (energy < 0.05) return;
+  const x = 560;
+  const y = geo.groundY - 64;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.lineCap = 'round';
+  const beams = 5;
+  for (let i = 0; i < beams; i++) {
+    const ang = -Math.PI / 2 + Math.sin(time * (1.3 + i * 0.37) + i * 2.1) * (0.55 + energy * 0.5);
+    const hue = (time * 70 + i * 72) % 360;
+    const len = 260 + energy * 240;
+    ctx.strokeStyle = `hsla(${hue}, 95%, 60%, ${0.5 * Math.min(1, energy * 1.6)})`;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
+    ctx.stroke();
+    ctx.strokeStyle = `hsla(${hue}, 95%, 60%, ${0.16 * energy})`;
+    ctx.lineWidth = 7;
+    ctx.stroke();
+  }
+  const rg = ctx.createRadialGradient(x, y, 0, x, y, 60);
+  rg.addColorStop(0, `hsla(${(time * 90) % 360}, 95%, 65%, ${0.35 * energy})`);
+  rg.addColorStop(1, 'hsla(0, 0%, 0%, 0)');
+  ctx.fillStyle = rg;
+  ctx.fillRect(x - 60, y - 60, 120, 120);
+  ctx.restore();
 }
 
 function fernsehturm(ctx: CanvasRenderingContext2D, geo: Geo, time: number, energy: number): void {
@@ -297,5 +333,6 @@ export function drawCity(ctx: CanvasRenderingContext2D, geo: Geo, time: number, 
   brandenburgGate(ctx, geo);
   berghain(ctx, geo, time, energy);
   fernsehturm(ctx, geo, time, energy);
+  laserShow(ctx, geo, time, energy);
   platform(ctx, geo);
 }

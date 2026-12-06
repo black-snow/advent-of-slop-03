@@ -114,10 +114,10 @@ export class Globe {
     // Page backdrop beyond the stage box.
     ctx.fillStyle = '#0a0a16';
     ctx.fillRect(-this.ox / this.scale, -this.oy / this.scale, STAGE + (2 * this.ox) / this.scale, STAGE + (2 * this.oy) / this.scale);
-    this.drawBackdrop();
+    this.drawBaseBack();
     this.drawInterior();
     this.drawGlass();
-    this.drawBase();
+    this.drawBaseFront();
     ctx.restore();
   }
 
@@ -212,11 +212,28 @@ export class Globe {
     ctx.restore();
   }
 
-  private drawBase(): void {
+  // Part of the stand behind the glass: rim and inner shadow.
+  private drawBaseBack(): void {
     const ctx = this.ctx;
     const topY = GEO.cy + GEO.R - 34;
-    // Wooden base: trapezoid with a lip.
-    const wg = ctx.createLinearGradient(0, topY, 0, topY + 150);
+    // Cup rim, behind the globe.
+    ctx.fillStyle = '#8a5533';
+    ctx.beginPath();
+    ctx.ellipse(GEO.cx, topY + 26, 258, 22, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Inner shadow where the glass dips into the cup.
+    ctx.fillStyle = '#2a1810';
+    ctx.beginPath();
+    ctx.ellipse(GEO.cx, topY + 30, 236, 16, 0, 0, Math.PI);
+    ctx.fill();
+  }
+
+  // Part of the stand in front of the glass: the cup's front wall and body.
+  private drawBaseFront(): void {
+    const ctx = this.ctx;
+    const topY = GEO.cy + GEO.R - 34;
+    // Body.
+    const wg = ctx.createLinearGradient(0, topY + 26, 0, topY + 150);
     wg.addColorStop(0, '#7a4a2b');
     wg.addColorStop(0.5, '#5d3620');
     wg.addColorStop(1, '#3f2314');
@@ -228,14 +245,27 @@ export class Globe {
     ctx.lineTo(GEO.cx - 300, topY + 150);
     ctx.closePath();
     ctx.fill();
-    // Lip under the globe.
-    ctx.fillStyle = '#8a5533';
+    // Front wall of the cup, covering the globe's bottom.
     ctx.beginPath();
-    ctx.ellipse(GEO.cx, topY + 26, 258, 22, 0, 0, Math.PI * 2);
+    ctx.moveTo(GEO.cx - 258, topY + 26);
+    ctx.ellipse(GEO.cx, topY + 26, 258, 22, 0, Math.PI, 0, true);
+    ctx.lineTo(GEO.cx + 250, topY + 26);
+    ctx.closePath();
+    const fg = ctx.createLinearGradient(0, topY + 4, 0, topY + 48);
+    fg.addColorStop(0, '#96603c');
+    fg.addColorStop(1, '#5d3620');
+    ctx.fillStyle = fg;
     ctx.fill();
-    ctx.fillStyle = '#2a1810';
+    // Rim highlight along the front edge.
+    ctx.strokeStyle = 'rgba(255, 214, 160, 0.35)';
+    ctx.lineWidth = 2.5;
     ctx.beginPath();
-    ctx.ellipse(GEO.cx, topY + 30, 236, 16, 0, 0, Math.PI);
+    ctx.ellipse(GEO.cx, topY + 26, 258, 22, 0, Math.PI * 0.15, Math.PI * 0.85);
+    ctx.stroke();
+    // Soft shadow under the cup.
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+    ctx.beginPath();
+    ctx.ellipse(GEO.cx, topY + 40, 244, 14, 0, 0, Math.PI);
     ctx.fill();
     // Plaque.
     ctx.fillStyle = '#c9a24a';
